@@ -1,0 +1,47 @@
+import { Suspense, lazy } from "react";
+import { Routes, Route } from "react-router-dom";
+import AppLayout from "./layouts/AppLayout/AppLayout";
+import AuthLayout from "./layouts/AuthLayout/AuthLayout";
+import FullscreenLayout from "./layouts/FullscreenLayout/FullscreenLayout";
+import { ProtectedRoute, Loading } from "./components";
+
+const Home = lazy(() => import("./pages/Home/Home"));
+const ComicDetail = lazy(() => import("./pages/ComicDetail/ComicDetail"));
+const ChapterReader = lazy(() => import("./pages/ChapterReader/ChapterReader"));
+const Genre = lazy(() => import("./pages/Genre/Genre"));
+const Author = lazy(() => import("./pages/Author/Author"));
+const Login = lazy(() => import("./pages/Login/Login"));
+const Register = lazy(() => import("./pages/Register/Register"));
+const Profile = lazy(() => import("./pages/Profile/Profile"));
+const NotFound = lazy(() => import("./pages/NotFound/NotFound"));
+
+const AppRoutes = () => (
+  <Suspense fallback={<Loading fullscreen />}>
+    <Routes>
+      <Route path="/" element={<AppLayout />}>
+        <Route index element={<Home />} />
+        <Route path="comic/:comicId" element={<ComicDetail />} />
+        <Route path="genre/:genreId" element={<Genre />} />
+        <Route path="author/:authorId" element={<Author />} />
+        <Route
+          path="comic/:comicId/chapter/:chapterId"
+          element={<ChapterReader />}
+        />
+        <Route
+          path="profile"
+          element={
+            <ProtectedRoute>
+              <Profile />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+      </Route>
+
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  </Suspense>
+);
+
+export default AppRoutes;

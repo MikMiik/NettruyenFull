@@ -1,0 +1,43 @@
+
+// === COLOR SYSTEM (2025) ===
+// Primary: Blue/Cyan, Secondary: Yellow/Orange, Accent: Light Purple, Neutral: White/Gray
+
+
+$primary: #3b82f6; // Blue (main)
+$primary-cyan: #06b6d4; // Cyan (alt main)
+$primary-light: #60a5fa; // Lighter blue
+$primary-dark: #1e40af; // Dark blue
+
+$secondary: #fb923c; // Orange (CTA, warmth)
+$secondary-yellow: #facc15; // Yellow (highlight, accent)
+
+$accent: #a78bfa; // Light purple (special highlight)
+
+$neutral-white: #fff;
+$neutral-gray: #f3f4f6;
+$neutral-gray-dark: #d1d5db;
+
+$text-primary: #222;
+$text-secondary: #555;
+$text-on-primary: #fff;
+$text-on-secondary: #fff;
+$text-on-accent: #fff;
+
+$bg-primary: #f5f7fa;
+$bg-secondary: #fff;
+$background-light: #f8fafc;
+
+$border-color: #e3e6ef;
+$border-light: #e5e7eb;
+
+$success: #43a047;
+$error: #e53935;
+$warning: #facc15;
+
+$font-sans: 'Inter', 'Roboto', Arial, sans-serif;
+$text-base: 16px;
+$font-normal: 400;
+$font-bold: 700;
+$radius: 8px;
+
+// === END COLOR SYSTEM ===

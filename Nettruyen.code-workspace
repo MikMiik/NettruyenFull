@@ -1,0 +1,14 @@
+{
+  "folders": [
+    {
+      "path": "CrawlerNettruyen"
+    },
+    {
+      "path": "NettruyenUI"
+    },
+    {
+      "path": "NettruyenBE"
+    }
+  ],
+  "settings": {}
+}
