@@ -65,38 +65,14 @@ module.exports = (sequelize, DataTypes) => {
         lower: true,
         strict: true,
       });
-
       let slug = baseSlug;
       let counter = 1;
-
-      const existingUser = await User.findOne({
-        where: { username: slug },
-        hooks: false,
-      });
-
-      while (existingUser) {
+      // Tìm username chưa tồn tại
+      while (await User.findOne({ where: { username: slug }, hooks: false })) {
         slug = `${baseSlug}-${counter}`;
         counter++;
-
-        const existingUser = await User.findOne({
-          where: { username: slug },
-          hooks: false,
-        });
-
-        while (existingUser) {
-          slug = `${baseSlug}-${counter}`;
-          counter++;
-
-          const exists = await User.findOne({
-            where: { username: slug },
-            hooks: false,
-          });
-
-          if (!exists) break;
-        }
-
-        user.username = slug;
       }
+      user.username = slug;
     }
   });
   return User;

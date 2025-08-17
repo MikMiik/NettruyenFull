@@ -14,36 +14,27 @@ const { User, sequelize } = require("@/models");
 const axios = require("axios");
 
 const register = async (data) => {
-  const transaction = await sequelize.transaction();
+  const user = await userService.create({
+    ...data,
+    password: await hashPassword(data.password),
+  });
 
-  try {
-    const user = await userService.create(
-      {
-        ...data,
-        password: await hashPassword(data.password),
-      },
-      { transaction }
-    );
+  await sendUnverifiedUserEmail(user.id);
 
-    await sendUnverifiedUserEmail(user.id);
-
-    await transaction.commit();
-
-    return {
-      message:
-        "Registration successful. Please check your email to verify your account.",
-    };
-  } catch (err) {
-    await transaction.rollback();
-    throw err;
-  }
+  return {
+    message:
+      "Registration successful. Please check your email to verify your account.",
+  };
 };
 
 const login = async (data) => {
   try {
     const { email, rememberMe } = data;
+
     const user = await userService.getByEmail(email);
     const result = await buildTokenResponse({ userId: user.id, rememberMe });
+    console.log(result);
+
     await userService.update(user.id, { lastLogin: new Date() });
     return result;
   } catch (err) {

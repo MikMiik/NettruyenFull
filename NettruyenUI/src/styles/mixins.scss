@@ -1,4 +1,19 @@
 @use './variables.scss' as *;
+@mixin heading-4 {
+  font-size: 1.25rem;
+  font-weight: $font-bold;
+  line-height: 1.35;
+}
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+@mixin mobile-only {
+  @media (max-width: 768px) {
+    @content;
+  }
+}
 
 // Typography mixins
 @mixin heading-1 {

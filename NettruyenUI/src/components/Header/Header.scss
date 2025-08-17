@@ -1,5 +1,18 @@
+
 @use '../../styles/variables.scss' as *;
 @use '../../styles/mixins.scss' as *;
+// Animation for user dropdown
+.user-dropdown {
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  transition: opacity 0.22s cubic-bezier(.4,2,.6,1), transform 0.22s cubic-bezier(.4,2,.6,1);
+  pointer-events: none;
+}
+.user-dropdown.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
 
 .header {
   color: #fff;
@@ -50,7 +63,16 @@
       }
       .nav-label {
         letter-spacing: 0.1px;
+        color: #333; 
+        font-weight: 500;
+        text-shadow: 0 1px 6px rgba(0,0,0,0.08);
       }
+// Tô đậm tên người dùng trong dropdown
+.user-dropdown .nav-label,
+.user-dropdown .user-name {
+  color: #333 !important; // Màu đen thông dụng cho web
+  font-weight: 500 ;
+}
       &:hover {
         background: linear-gradient(90deg, $secondary 0%, $secondary-yellow 100%);
         color: $neutral-white;

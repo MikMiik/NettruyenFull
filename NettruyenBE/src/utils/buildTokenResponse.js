@@ -11,6 +11,7 @@ const buildTokenResponse = async ({
 
   if (rememberMe || hasRefreshToken) {
     const refreshToken = await createRefreshToken(userId);
+
     result.refreshToken = refreshToken.token;
   }
   return result;
