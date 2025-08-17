@@ -1,6 +1,7 @@
 "use strict";
 
 const { Model } = require("sequelize");
+const { default: slugify } = require("slugify");
 
 module.exports = (sequelize, DataTypes) => {
   class User extends Model {

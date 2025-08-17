@@ -1,6 +1,6 @@
 const jwt = require("jsonwebtoken");
-const { mail } = require("@/configs/mail");
-const { auth } = require("@/configs/auth");
+const mail = require("@/configs/mail");
+const auth = require("@/configs/auth");
 
 const generateAccessToken = (userId) => {
   const token = jwt.sign({ userId }, auth.JWT_SECRET, {
@@ -18,7 +18,6 @@ const generateMailToken = (userId) => {
   const token = jwt.sign({ userId }, mail.MAIL_JWT_SECRET, {
     expiresIn: mail.MAIL_JWT_EXPIRES_IN,
   });
-
   return {
     token,
     tokenType: mail.MAIL_TOKEN_TYPE,

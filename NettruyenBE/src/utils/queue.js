@@ -5,6 +5,7 @@ async function dispatch(type, payload) {
     type,
     payload: JSON.stringify(payload),
   };
+
   await queueService.create(newQueue);
 }
 

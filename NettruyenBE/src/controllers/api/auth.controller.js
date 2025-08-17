@@ -76,7 +76,7 @@ exports.githubCallback = async (req, res) => {
 };
 
 exports.register = async (req, res) => {
-  let { confirmPassword, agreeToTerms, ...data } = req.body;
+  let { confirmPassword, ...data } = req.body;
   try {
     const result = await authService.register(data);
     res.success(201, result);

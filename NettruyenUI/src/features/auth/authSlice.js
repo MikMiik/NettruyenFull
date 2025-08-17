@@ -1,21 +1,51 @@
-import { createSlice } from "@reduxjs/toolkit";
+import authService from "@/services/authService";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
-const initialState = {
-  currentUser: { id: "mock", name: "Mock User" }, // mock user for demo
-};
+const getCurrentUser = createAsyncThunk(
+  "auth/getCurrentUser",
+  async (_, thunkAPI) => {
+    const res = await authService.me();
+    if (res.status === 302) {
+      window.location.href = "/login";
+    }
+    if (res.success) {
+      return res.data;
+    } else {
+      return thunkAPI.rejectWithValue({
+        message: res.message,
+      });
+    }
+  }
+);
 
 const authSlice = createSlice({
   name: "auth",
-  initialState,
+  initialState: {
+    currentUser: null,
+    isLoading: false,
+  },
   reducers: {
-    login: (state, action) => {
-      state.currentUser = action.payload;
-    },
-    logout: (state) => {
+    removeCurrentUser(state) {
       state.currentUser = null;
+      state.isLoading = false;
     },
+  },
+  extraReducers: (builder) => {
+    builder
+      // builder là 1 function
+      .addCase(getCurrentUser.pending, (state) => {
+        state.isLoading = true;
+      })
+      .addCase(getCurrentUser.fulfilled, (state, action) => {
+        state.currentUser = action.payload;
+      })
+      .addCase(getCurrentUser.rejected, (state) => {
+        state.currentUser = null;
+        state.isLoading = false;
+      });
   },
 });
 
-export const { login, logout } = authSlice.actions;
+export { getCurrentUser };
 export default authSlice.reducer;
+export const { removeCurrentUser } = authSlice.actions;

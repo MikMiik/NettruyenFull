@@ -10,21 +10,33 @@ const generateClientUrl = require("@/utils/generateClientUrl");
 const userService = require("./user.service");
 const queue = require("@/utils/queue");
 const settingService = require("./setting.service");
-const { User } = require("@/models");
+const { User, sequelize } = require("@/models");
 const axios = require("axios");
 
 const register = async (data) => {
-  const user = await userService.create({
-    ...data,
-    password: await hashPassword(data.password),
-  });
+  const transaction = await sequelize.transaction();
 
-  sendUnverifiedUserEmail(user.id);
-  settingService.createDefaultSettings(user.id);
-  return {
-    message:
-      "Registration successful. Please check your email to verify your account.",
-  };
+  try {
+    const user = await userService.create(
+      {
+        ...data,
+        password: await hashPassword(data.password),
+      },
+      { transaction }
+    );
+
+    await sendUnverifiedUserEmail(user.id);
+
+    await transaction.commit();
+
+    return {
+      message:
+        "Registration successful. Please check your email to verify your account.",
+    };
+  } catch (err) {
+    await transaction.rollback();
+    throw err;
+  }
 };
 
 const login = async (data) => {
@@ -154,8 +166,7 @@ const googleLogin = async (token) => {
       if (!user) {
         const newUser = await userService.create({
           email: data.email,
-          firstName: data.given_name,
-          lastName: data.family_name,
+          name: data.name,
           avatar: data.picture,
           googleId: data.sub,
           verifiedAt: new Date(),
@@ -203,8 +214,7 @@ const githubLogin = async (code) => {
       if (!user) {
         const newUser = await userService.create({
           email: userData.email || null,
-          firstName: userData.name.split(/\s+/)[0] || "",
-          lastName: userData.name.split(/\s+/).slice(1).join(" ") || "",
+          name: userData.name,
           avatar: userData.avatar_url,
           githubId: userData.id,
           address: userData.location || "",

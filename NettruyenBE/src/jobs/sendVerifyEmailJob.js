@@ -1,10 +1,11 @@
 const transporter = require("@/configs/mailer");
 const usersService = require("@/services/user.service");
-const { mail } = require("@/configs");
+const mail = require("@/configs/mail");
 const loadMail = require("@/utils/loadEmail");
 
 async function sendVerifyEmailJob(job) {
   const { userId, token, verifyUrl } = JSON.parse(job.payload);
+
   const user = await usersService.getById(userId);
 
   const template = await loadMail("verification", {

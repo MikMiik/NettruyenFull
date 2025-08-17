@@ -34,7 +34,12 @@ const { setContext } = require("@/middlewares/setContext");
 /*------------------------------------------------------------ */
 
 // Middleware
-app.use(cors());
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  })
+);
 app.set("trust proxy", true);
 app.use(express.static("public"));
 app.use(express.static(path.join(__dirname, "public")));

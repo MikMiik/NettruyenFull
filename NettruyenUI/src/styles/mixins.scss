@@ -31,6 +31,42 @@
   }
 }
 
+// Body text
+@mixin body-base {
+  font-size: 1rem;
+  font-weight: $font-normal;
+  line-height: 1.5;
+}
+
+@mixin body-small {
+  font-size: 0.875rem;
+  font-weight: $font-normal;
+  line-height: 1.4;
+}
+
+// Input base
+@mixin input-base {
+  width: 100%;
+  border: 1px solid $border-color;
+  border-radius: $radius;
+  background: $bg-secondary;
+  color: $text-primary;
+  font-size: 1rem;
+  padding: $spacing-3 $spacing-4;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+
+  &::placeholder {
+    color: $text-muted;
+    opacity: 1;
+  }
+
+  &:focus {
+    border-color: $primary;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+  }
+}
+
 @mixin tablet {
   @media (max-width: 1024px) {
     @content;
