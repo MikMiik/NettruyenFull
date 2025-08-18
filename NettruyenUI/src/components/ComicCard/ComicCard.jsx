@@ -9,7 +9,7 @@ const ComicCard = ({ comic, variant = "featured" }) => {
     <div className={`comic-card ${variant}`}>
       <div className="comic-cover-container">
         <FallbackImage
-          src={comic.cover}
+          src={comic.thumbnail}
           alt={comic.name}
           className="comic-cover"
         />
