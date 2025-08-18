@@ -15,6 +15,10 @@ export const comicApi = baseApi.injectEndpoints({
       query: (slug) => `comics/${slug}`,
       transformResponse: (response) => response.data,
     }),
+    getComicPages: builder.query({
+      query: ({ slug, chapterId }) => `comics/${slug}/chapter/${chapterId}`,
+      transformResponse: (response) => response.data,
+    }),
   }),
 });
 
@@ -22,4 +26,5 @@ export const {
   useGetHomeComicsQuery,
   useGetAllComicsQuery,
   useGetComicDetailQuery,
+  useGetComicPagesQuery,
 } = comicApi;

@@ -18,3 +18,9 @@ exports.getComicBySlug = async (req, res) => {
   const data = await comicService.getComicBySlug(slug);
   return res.success(200, data);
 };
+
+exports.getComicPages = async (req, res) => {
+  const { slug, chapterId } = req.params;
+  const data = await comicService.getComicPages({ slug, chapterId });
+  return res.success(200, data);
+};

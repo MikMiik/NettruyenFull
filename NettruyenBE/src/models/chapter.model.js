@@ -4,7 +4,6 @@ module.exports = (sequelize, DataTypes) => {
   class Chapter extends Model {
     static associate(models) {
       Chapter.belongsTo(models.Comic, { foreignKey: "comicId" });
-      Chapter.hasMany(models.Page, { foreignKey: "chapterId" });
     }
   }
   Chapter.init(

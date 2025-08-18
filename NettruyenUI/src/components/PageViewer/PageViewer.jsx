@@ -2,8 +2,13 @@ import "./PageViewer.scss";
 
 const PageViewer = ({ pages }) => (
   <div className="page-viewer">
-    {pages.map((url, idx) => (
-      <img key={idx} src={url} alt={`Trang ${idx + 1}`} className="page-img" />
+    {pages.map((url) => (
+      <img
+        key={url}
+        src={`${import.meta.env.VITE_API_URL}/${url}`}
+        alt={`Trang ${url}`}
+        className="page-img"
+      />
     ))}
   </div>
 );

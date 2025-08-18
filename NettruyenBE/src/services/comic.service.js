@@ -1,4 +1,4 @@
-const { Comic, Author, Genre, Page, Chapter } = require("@/models");
+const { Comic, Author, Genre, Page } = require("@/models");
 const getCurrentUser = require("@/utils/getCurrentUser");
 const { Op } = require("sequelize");
 class ComicService {
@@ -65,9 +65,29 @@ class ComicService {
       ],
     });
 
+    const topRatedComics = await Comic.findAll({
+      order: [["ratingCount", "DESC"]],
+      limit: 5,
+      attributes: ["id", "name", "viewCount", "ratingCount"],
+      include: [
+        {
+          model: Author,
+          as: "author",
+          attributes: ["id", "name"],
+        },
+        {
+          model: Genre,
+          as: "genres",
+          attributes: ["name"],
+          through: { attributes: [] },
+        },
+      ],
+    });
+
     return {
       featuredComics,
       latestComics,
+      topRatedComics,
     };
   }
 
@@ -212,6 +232,21 @@ class ComicService {
     }
 
     return { comic, relatedComics };
+  }
+
+  async getComicPages({ slug, chapterId }) {
+    const comic = await Comic.findOne({ where: { slug }, attributes: ["id"] });
+    if (!comic) throw new Error("Comic not found");
+    const chapters = await Page.findAll({
+      where: { comicId: comic.id },
+      attributes: ["chapter"],
+    });
+    const pages = await Page.findAll({
+      where: { chapter: chapterId, comicId: comic.id },
+      order: [["chapter", "ASC"]],
+      attributes: ["chapter", "imageUrl"],
+    });
+    return { pages: pages[0], chapters };
   }
 }
 

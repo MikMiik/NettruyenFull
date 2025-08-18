@@ -11,7 +11,7 @@ const ChapterList = ({ chapters, comicSlug }) => {
       <ul>
         {sortedChapters.map((chap) => (
           <li key={chap.chapter}>
-            <Link to={`/comics/${comicSlug}/chapter-${chap.chapter}`}>
+            <Link to={`/comics/${comicSlug}/chapter/${chap.chapter}`}>
               Chapter - {chap.chapter}
             </Link>
             <span className="date">{format(chap.updatedAt, "vi")}</span>

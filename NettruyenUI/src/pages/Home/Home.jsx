@@ -3,14 +3,6 @@ import { Link } from "react-router-dom";
 import ComicCard from "../../components/ComicCard/ComicCard";
 import "./Home.scss";
 
-const topRatedComics = [
-  { id: 1, name: "One Piece", ratingCount: 4.8, viewCount: "2.5M" },
-  { id: 2, name: "Naruto", ratingCount: 4.9, viewCount: "3.2M" },
-  { id: 9, name: "Dragon Ball", ratingCount: 4.7, viewCount: "2.8M" },
-  { id: 10, name: "Death Note", ratingCount: 4.6, viewCount: "2.2M" },
-  { id: 11, name: "Fullmetal Alchemist", ratingCount: 4.8, viewCount: "1.9M" },
-];
-
 const navItems = [
   { icon: "📚", label: "Tất cả truyện", href: "/comics" },
   { icon: "🔥", label: "Truyện hot", href: "/comics?type=featured" },
@@ -20,7 +12,7 @@ const navItems = [
 
 const Home = () => {
   const {
-    data: { featuredComics, latestComics } = {},
+    data: { featuredComics, latestComics, topRatedComics } = {},
     isSuccess: isSuccessComics,
   } = useGetHomeComicsQuery({
     refetchOnMountOrArgChange: true,
@@ -72,7 +64,7 @@ const Home = () => {
           <section className="featured-section">
             <div className="section-header">
               <h2>Truyện nổi bật</h2>
-              <Link to="/featured" className="view-all">
+              <Link to="/comics?type=featured" className="view-all">
                 Xem tất cả
               </Link>
             </div>
@@ -87,7 +79,7 @@ const Home = () => {
             <section className="main-content">
               <div className="section-header">
                 <h2>Truyện mới cập nhật</h2>
-                <Link to="/recent" className="view-all">
+                <Link to="/comics?type=latest" className="view-all">
                   Xem tất cả
                 </Link>
               </div>
