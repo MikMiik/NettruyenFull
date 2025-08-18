@@ -42,11 +42,6 @@ app.use(
 );
 app.set("trust proxy", true);
 app.use(express.static("public"));
-app.use(express.static(path.join(__dirname, "public")));
-app.use(
-  "/api/v1/uploads",
-  express.static(path.join(__dirname, "public/uploads"))
-);
 
 app.use(express.json());
 app.use(express.urlencoded());

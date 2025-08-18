@@ -24,6 +24,7 @@ export default defineConfig({
   build: {
     minify: "terser",
     cssMinify: true,
+    sourcemap: true,
     rollupOptions: {
       output: {
         manualChunks: {

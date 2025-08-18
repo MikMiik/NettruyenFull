@@ -9,6 +9,11 @@ module.exports = (sequelize, DataTypes) => {
         through: models.ComicGenre,
         foreignKey: "comicId",
         otherKey: "genreId",
+        as: "genres",
+      });
+      Comic.belongsTo(models.Author, {
+        foreignKey: "authorId",
+        as: "author",
       });
     }
   }

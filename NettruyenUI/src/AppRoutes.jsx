@@ -13,6 +13,7 @@ const Author = lazy(() => import("./pages/Author/Author"));
 const Login = lazy(() => import("./pages/Login/Login"));
 const Register = lazy(() => import("./pages/Register/Register"));
 const Profile = lazy(() => import("./pages/Profile/Profile"));
+const Comics = lazy(() => import("./pages/Comics/Comics"));
 const NotFound = lazy(() => import("./pages/NotFound/NotFound"));
 
 const AppRoutes = () => (
@@ -21,6 +22,7 @@ const AppRoutes = () => (
       <Route path="/" element={<AppLayout />}>
         <Route index element={<Home />} />
         <Route path="comic/:comicId" element={<ComicDetail />} />
+        <Route path="comics" element={<Comics />} />
         <Route path="genre/:genreId" element={<Genre />} />
         <Route path="author/:authorId" element={<Author />} />
         <Route

@@ -24,7 +24,6 @@ const NotificationDropdown = ({
   const [deletingNotifications, setDeletingNotifications] = useState(new Set());
   const [focusedIndex, setFocusedIndex] = useState(-1);
   const dropdownRef = useRef(null);
-  const triggerRef = useRef(null);
   const notificationRefs = useRef([]);
   const [markNotificationAsRead] = useMarkNotificationAsReadMutation();
   const [markAllNotificationsAsRead] = useMarkAllNotificationsAsReadMutation();

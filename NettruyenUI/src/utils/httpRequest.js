@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const httpRequest = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL: `${import.meta.env.VITE_API_URL}/api/v1`,
   withCredentials: true,
 });
 // access token
@@ -34,7 +34,7 @@ httpRequest.interceptors.response.use(
         // isRefreshing để chỉ 1 response lỗi đầu tiên mới refresh
         try {
           const res = await axios.post(
-            `${import.meta.env.VITE_API_URL}/auth/refresh-token`,
+            `${import.meta.env.VITE_API_URL}/api/v1/auth/refresh-token`,
             {
               refreshToken,
             }

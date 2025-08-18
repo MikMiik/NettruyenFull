@@ -33,6 +33,7 @@
     "sass": "^1.90.0",
     "tailwindcss": "^4.1.12",
     "terser": "^5.43.1",
+    "timeago.js": "^4.0.0-beta.3",
     "yup": "^1.7.0"
   },
   "devDependencies": {
