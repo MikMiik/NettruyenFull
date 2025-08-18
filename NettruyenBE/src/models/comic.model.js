@@ -15,6 +15,14 @@ module.exports = (sequelize, DataTypes) => {
         foreignKey: "authorId",
         as: "author",
       });
+      Comic.hasMany(models.Page, {
+        foreignKey: "comicId",
+        as: "pages",
+      });
+      Comic.hasMany(models.Chapter, {
+        foreignKey: "comicId",
+        as: "chapters",
+      });
     }
   }
   Comic.init(

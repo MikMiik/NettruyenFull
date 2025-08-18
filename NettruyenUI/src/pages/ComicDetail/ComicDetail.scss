@@ -41,9 +41,9 @@
       .comic-cover-container {
         background: $background-light;
         .comic-cover {
-          aspect-ratio: 4/3;
-          max-height: 90px;
-          object-fit: cover;
+          object-fit: contain;
+          width: auto;
+          margin: auto;
         }
       }
       .comic-info {

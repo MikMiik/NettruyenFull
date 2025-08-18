@@ -3,13 +3,14 @@ import FallbackImage from "../FallbackImage/FallbackImage";
 import "./ComicCard.scss";
 import { format } from "timeago.js";
 import "@/utils/locale";
+import { Link } from "react-router-dom";
 
 const ComicCard = ({ comic, variant = "featured" }) => {
   return (
-    <div className={`comic-card ${variant}`}>
+    <Link className={`comic-card ${variant}`} to={`/comics/${comic.slug}`}>
       <div className="comic-cover-container">
         <FallbackImage
-          src={comic.thumbnail}
+          src={`${import.meta.env.VITE_API_URL}/${comic.thumbnail}`}
           alt={comic.name}
           className="comic-cover"
         />
@@ -56,7 +57,7 @@ const ComicCard = ({ comic, variant = "featured" }) => {
           </div>
         )}
       </div>
-    </div>
+    </Link>
   );
 };
 

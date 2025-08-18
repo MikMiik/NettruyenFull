@@ -1,15 +1,11 @@
 "use strict";
 const { Model } = require("sequelize");
 module.exports = (sequelize, DataTypes) => {
-  class Page extends Model {
-    static associate(models) {
-      Page.belongsTo(models.Chapter, { foreignKey: "chapterId" });
-    }
-  }
+  class Page extends Model {}
   Page.init(
     {
       id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
-      chapterId: { type: DataTypes.INTEGER, allowNull: false },
+      chapter: { type: DataTypes.INTEGER, allowNull: false },
       comicId: { type: DataTypes.INTEGER, allowNull: false },
       imageUrl: { type: DataTypes.JSON, allowNull: false },
       createdAt: DataTypes.DATE,

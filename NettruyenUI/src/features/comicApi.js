@@ -7,10 +7,19 @@ export const comicApi = baseApi.injectEndpoints({
       transformResponse: (response) => response.data,
     }),
     getAllComics: builder.query({
-      query: ({ limit, page }) => `comics/all?limit=${limit}&page=${page}`,
+      query: ({ limit, page, type = "all" }) =>
+        `comics/all?limit=${limit}&page=${page}&type=${type}`,
+      transformResponse: (response) => response.data,
+    }),
+    getComicDetail: builder.query({
+      query: (slug) => `comics/${slug}`,
       transformResponse: (response) => response.data,
     }),
   }),
 });
 
-export const { useGetHomeComicsQuery, useGetAllComicsQuery } = comicApi;
+export const {
+  useGetHomeComicsQuery,
+  useGetAllComicsQuery,
+  useGetComicDetailQuery,
+} = comicApi;

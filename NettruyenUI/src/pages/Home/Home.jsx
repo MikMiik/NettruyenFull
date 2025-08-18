@@ -13,10 +13,8 @@ const topRatedComics = [
 
 const navItems = [
   { icon: "📚", label: "Tất cả truyện", href: "/comics" },
-  { icon: "🔥", label: "Truyện hot", href: "/hot" },
-  { icon: "🆕", label: "Mới cập nhật", href: "/recent" },
-  { icon: "🎨", label: "Thể loại", href: "/genres" },
-  { icon: "👤", label: "Tác giả", href: "/authors" },
+  { icon: "🔥", label: "Truyện hot", href: "/comics?type=featured" },
+  { icon: "🆕", label: "Mới cập nhật", href: "/comics?type=latest" },
   { icon: "🏷️", label: "Lịch sử", href: "/history" },
 ];
 

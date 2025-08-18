@@ -8,10 +8,11 @@ const Comics = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const limit = searchParams.get("limit") || 12;
   const page = searchParams.get("page") || 1;
+  const type = searchParams.get("type") || "all";
 
   const { data: { comics, count } = {}, isSuccess: isSuccessComics } =
     useGetAllComicsQuery(
-      { limit, page },
+      { limit, page, type },
       {
         refetchOnMountOrArgChange: true,
       }
@@ -26,7 +27,7 @@ const Comics = () => {
       <div className="comics-page container">
         <h1 className="comics-title">Tất cả truyện</h1>
         <div className="comics-grid">
-          {comics.map((comic) => (
+          {comics?.map((comic) => (
             <ComicCard key={comic.id} comic={comic} />
           ))}
         </div>

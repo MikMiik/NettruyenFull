@@ -6,25 +6,15 @@ exports.getHomeComics = async (req, res) => {
 };
 
 exports.getAllComics = async (req, res) => {
-  const { limit = 10, page = 1 } = req.query;
+  const { limit = 10, page = 1, type = "all" } = req.query;
   const pageNum = isNaN(+page) ? 1 : +page;
   const limitNum = isNaN(+limit) ? 10 : +limit;
-  const data = await comicService.getAllComics(pageNum, limitNum);
+  const data = await comicService.getAllComics(pageNum, limitNum, type);
   return res.success(200, data);
 };
 
-exports.getFeaturedComics = async (req, res) => {
-  const { limit = 10, page = 1 } = req.query;
-  const pageNum = isNaN(+page) ? 1 : +page;
-  const limitNum = isNaN(+limit) ? 10 : +limit;
-  const data = await comicService.getFeaturedComics(pageNum, limitNum);
-  return res.success(200, data);
-};
-
-exports.getLatestComics = async (req, res) => {
-  const { limit = 10, page = 1 } = req.query;
-  const pageNum = isNaN(+page) ? 1 : +page;
-  const limitNum = isNaN(+limit) ? 10 : +limit;
-  const data = await comicService.getLatestComics(pageNum, limitNum);
+exports.getComicBySlug = async (req, res) => {
+  const { slug } = req.params;
+  const data = await comicService.getComicBySlug(slug);
   return res.success(200, data);
 };

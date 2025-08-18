@@ -44,7 +44,6 @@
 
     .comic-cover {
       width: 100%;
-      aspect-ratio: 3/4;
       object-fit: cover;
       transition: transform 0.3s ease;
       display: block;
@@ -172,7 +171,8 @@
     min-width: 200px;
     .comic-cover-container {
       .comic-cover {
-        aspect-ratio: 4/3;
+        object-fit: contain; 
+        object-position: center;
         max-height: 180px;
       }
       &::after {
