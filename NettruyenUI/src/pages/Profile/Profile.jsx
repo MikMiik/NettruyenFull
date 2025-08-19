@@ -32,20 +32,7 @@ const user = {
       updatedAt: "2024-05-20T10:00:00Z",
     },
   ],
-  postedComics: [
-    {
-      id: 3,
-      name: "My Comic",
-      slug: "my-comic",
-      thumbnail: "https://i.imgur.com/3.jpg",
-      author: { name: "nettruyenuser" },
-      genres: [{ name: "Drama" }],
-      status: "Đang tiến hành",
-      ratingCount: 4.2,
-      viewCount: 12000,
-      updatedAt: "2024-07-01T12:00:00Z",
-    },
-  ],
+  postedComics: [],
 };
 
 const Profile = () => (

@@ -1,4 +1,12 @@
-const { Comic, Author, Genre, Page } = require("@/models");
+const {
+  Comic,
+  Author,
+  Genre,
+  Page,
+  sequelize,
+  User,
+  Like,
+} = require("@/models");
 const getCurrentUser = require("@/utils/getCurrentUser");
 const { Op } = require("sequelize");
 class ComicService {
@@ -247,6 +255,101 @@ class ComicService {
       attributes: ["chapter", "imageUrl"],
     });
     return { pages: pages[0], chapters };
+  }
+
+  async likeComic(comicId) {
+    try {
+      const userId = this.userId;
+      await sequelize.transaction(async (t) => {
+        const user = await User.findOne({
+          where: { id: userId },
+          attributes: ["id", "avatar", "name"],
+          transaction: t,
+        });
+
+        const comic = await Comic.findOne({
+          where: { id: comicId },
+          attributes: ["userId"],
+          transaction: t,
+        });
+        const existing = await Like.findOne({
+          where: { userId, likableId: comicId, likableType: "Comic" },
+          transaction: t,
+          lock: t.LOCK.UPDATE,
+        });
+
+        if (existing) {
+          throw new Error("You have already liked this post");
+        }
+
+        const like = await Like.create(
+          { userId, likableId: postId, likableType: "Post" },
+          { transaction: t }
+        );
+
+        await Post.increment("likesCount", {
+          by: 1,
+          where: { id: postId },
+          transaction: t,
+        });
+        if (userId !== post.userId) {
+          const res = await notificationService.createNotification({
+            data: {
+              type: "like",
+              notifiableType: like.likableType,
+              notifiableId: postId,
+              content: `${user.name} liked your post`,
+            },
+            userId: post.userId,
+            transaction: t,
+          });
+          return res;
+        }
+      });
+
+      return { message: "Post liked" };
+    } catch (error) {
+      if (
+        error.name === "SequelizeUniqueConstraintError" ||
+        error.message === "You have already liked this post"
+      ) {
+        return { message: error.message };
+      }
+      throw error;
+    }
+  }
+
+  async unlikePost(postId) {
+    try {
+      const userId = this.userId;
+
+      await sequelize.transaction(async (t) => {
+        const like = await Like.findOne({
+          where: { userId, likableId: postId, likableType: "Post" },
+          transaction: t,
+          lock: t.LOCK.UPDATE,
+        });
+
+        if (!like) {
+          throw new Error("You have not liked this post yet");
+        }
+
+        await like.destroy({ transaction: t });
+
+        await Post.decrement("likesCount", {
+          by: 1,
+          where: { id: postId },
+          transaction: t,
+        });
+      });
+
+      return { message: "Post unliked" };
+    } catch (error) {
+      if (error.message === "You have not liked this post yet") {
+        return { message: error.message };
+      }
+      throw error;
+    }
   }
 }
 

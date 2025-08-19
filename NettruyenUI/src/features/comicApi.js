@@ -19,6 +19,21 @@ export const comicApi = baseApi.injectEndpoints({
       query: ({ slug, chapterId }) => `comics/${slug}/chapter/${chapterId}`,
       transformResponse: (response) => response.data,
     }),
+
+    likeComic: builder.mutation({
+      query: (comicId) => {
+        return {
+          url: `comics/${comicId}/like`,
+          method: "POST",
+        };
+      },
+    }),
+    unlikeComic: builder.mutation({
+      query: (comicId) => ({
+        url: `comics/${comicId}/unlike`,
+        method: "DELETE",
+      }),
+    }),
   }),
 });
 
@@ -27,4 +42,7 @@ export const {
   useGetAllComicsQuery,
   useGetComicDetailQuery,
   useGetComicPagesQuery,
+  useLikeComicMutation,
+  useUnlikeComicMutation,
+  useL,
 } = comicApi;

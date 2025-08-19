@@ -1,3 +1,4 @@
+import React, { useEffect, useState } from "react";
 import ChapterList from "../../components/ChapterList/ChapterList";
 import GenreBadge from "../../components/GenreBadge/GenreBadge";
 import FallbackImage from "../../components/FallbackImage/FallbackImage";
@@ -7,47 +8,7 @@ import { Link, useParams } from "react-router-dom";
 import { useCurrentUser } from "@/utils/useCurrentUser";
 import { useGetComicDetailQuery } from "@/features/comicApi";
 
-// Mock data
-// const comic = {
-//   id: 1,
-//   name: "One Piece",
-//   thumbnail:
-//     "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwtrAw4jzUD8iLL0N2aAnvqfYrEMMlMo0kBQ&s",
-//   author: "Oda",
-//   genres: ["Action", "Adventure"],
-//   status: "Đang tiến hành",
-//   viewCount: 2500000,
-//   ratingCount: 123456,
-//   content:
-//     "Một cậu bé muốn trở thành vua hải tặc... Nội dung truyện này rất dài, có thể lên tới nhiều dòng để kiểm tra khả năng hiển thị và bố cục của phần mô tả truyện. Hãy đọc tiếp để biết thêm chi tiết về hành trình của Luffy và đồng đội.",
-//   chapters: [
-//     { id: 1, name: "Chapter 1: Khởi đầu", updatedAt: "2025-08-01" },
-//     { id: 2, name: "Chapter 2: Ra khơi", updatedAt: "2025-08-02" },
-//   ],
-// };
-
-// const relatedComics = [
-//   {
-//     id: 2,
-//     name: "Naruto",
-//     cover: "https://i.imgur.com/2.jpg",
-//     viewCount: 3200000,
-//   },
-//   {
-//     id: 3,
-//     name: "Attack on Titan",
-//     cover: "https://i.imgur.com/3.jpg",
-//     viewCount: 1800000,
-//   },
-//   {
-//     id: 4,
-//     name: "Demon Slayer",
-//     cover: "https://i.imgur.com/4.jpg",
-//     viewCount: 2100000,
-//   },
-// ];
-
-// Mock comments data
+// Sample comments data
 const comments = [
   {
     id: 1,
@@ -72,6 +33,30 @@ const ComicDetail = () => {
     useGetComicDetailQuery(slug, {
       refetchOnMountOrArgChange: true,
     });
+
+  // Like state
+  const [liked, setLiked] = useState(false);
+  const [likeCount, setLikeCount] = useState(0);
+
+  // Set initial like count when comic loads
+  useEffect(() => {
+    if (comic) {
+      setLikeCount(comic.ratingCount || 0);
+    }
+  }, [comic]);
+
+  const handleLikeComic = () => {
+    if (!liked) {
+      setLiked(true);
+      setLikeCount((prev) => prev + 1);
+      // TODO: Call API to like comic here if needed
+    } else {
+      setLiked(false);
+      setLikeCount((prev) => (prev > 0 ? prev - 1 : 0));
+      // TODO: Call API to unlike comic here if needed
+    }
+  };
+
   if (isSuccessComic) {
     return (
       <div className="comic-detail container">
@@ -115,10 +100,20 @@ const ComicDetail = () => {
                 <div className="meta-row">
                   <span className="meta-label">Lượt thích :</span>
                   <span className="meta-value likes">
-                    <span role="img" aria-label="likes">
-                      ❤︎
-                    </span>{" "}
-                    {comic.ratingCount}
+                    <button
+                      onClick={handleLikeComic}
+                      className="like-btn"
+                      aria-label={liked ? "Bỏ thích" : "Thích"}
+                    >
+                      <span
+                        className={`star-icon${liked ? " liked" : ""}`}
+                        role="img"
+                        aria-label="star"
+                      >
+                        ★
+                      </span>
+                    </button>
+                    <span className="like-count">{likeCount}</span>
                   </span>
                 </div>
               </div>
